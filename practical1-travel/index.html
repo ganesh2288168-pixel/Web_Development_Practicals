@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASMALL WORLD Inspired | Luxury Travel</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#252525;background:#fff}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:white;position:sticky;top:0;z-index:10;box-shadow:0 1px 10px #00000012}
+.logo{font-family:Georgia,serif;letter-spacing:3px;font-size:23px;font-weight:bold}
+nav{display:flex;gap:28px;align-items:center}
+nav a{font-size:13px;letter-spacing:1px}
+.btn{background:#a58a61;border:1px solid #a58a61;color:white;padding:13px 27px;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}
+.btn:hover{background:#806a4b}
+.outline{background:transparent;border-color:white}
+.hero{min-height:610px;background:linear-gradient(#0005,#0007),url('https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1600') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:35px}
+.hero h1{font:normal clamp(45px,7vw,90px) Georgia,serif;margin:15px 0;letter-spacing:2px}
+.hero p{font-size:17px;line-height:1.8;max-width:600px;margin:20px auto 35px}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:12px}
+section{padding:95px 8%;text-align:center}
+h2{font:normal clamp(30px,4vw,49px) Georgia,serif;line-height:1.2;margin:18px auto 25px}
+.desc{color:#777;max-width:670px;margin:0 auto 45px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{text-align:left;background:#faf9f7}
+.card img{width:100%;height:310px;object-fit:cover;display:block}
+.card-body{padding:30px}
+.card h3{font:normal 25px Georgia,serif}
+.card p{color:#777;line-height:1.8;font-size:14px}
+.card a{color:#9b7e54;text-transform:uppercase;font-size:11px;letter-spacing:2px}
+.beige{background:#f6f4ef}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:50px 30px;margin-top:60px}
+.benefit{padding:15px}
+.icon{font-size:35px;color:#a58a61}
+.benefit h3{font:normal 23px Georgia,serif}
+.benefit p{font-size:14px;line-height:1.8;color:#777}
+.banner{min-height:390px;background:linear-gradient(#0007,#0007),url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600') center/cover;display:flex;align-items:center;justify-content:center;color:white}
+.banner h2{max-width:700px}
+footer{background:#171717;color:white;padding:65px 8% 25px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:35px}
+footer h3{font-family:Georgia,serif;font-weight:normal}
+footer p,footer a{color:#bbb;font-size:13px;line-height:2}
+footer a{display:block}
+.newsletter{display:flex;gap:5px}
+.newsletter input{min-width:0;flex:1;padding:12px;border:0}
+.newsletter button{background:#a58a61;color:white;border:0;padding:12px}
+.copyright{text-align:center;border-top:1px solid #444;margin-top:50px;padding-top:25px;color:#aaa;font-size:12px}
+.modal{position:fixed;inset:0;background:#000a;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:white;padding:45px;width:100%;max-width:420px;position:relative;text-align:center}
+.modal-box h2{font-size:32px}
+.modal-box input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd}
+.modal-box .btn{width:100%;margin-top:12px}
+.close{position:absolute;right:18px;top:12px;background:none;border:0;font-size:26px}
+#message{font-size:13px;color:#806a4b;min-height:20px}
+@media(max-width:800px){
+header{padding:0 5%;height:70px}
+.logo{font-size:16px}
+nav{gap:12px}
+nav a{font-size:11px}
+nav .hide-mobile{display:none}
+.grid,.benefits{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+section{padding:65px 6%}
+.hero{min-height:550px}
+}
+@media(max-width:460px){.footer-grid{grid-template-columns:1fr}.logo{letter-spacing:1px}}
+</style>
+</head>
+<body>
+<header>
+<a href="#" class="logo">ASMALLWORLD</a>
+<nav>
+<a href="#discover" class="hide-mobile">DISCOVER</a>
+<a href="#benefits" class="hide-mobile">BENEFITS</a>
+<a href="#" onclick="showModal('Login');return false">LOGIN</a>
+<button class="btn" onclick="showModal('Join')">JOIN</button>
+</nav>
+</header>
+
+<div class="hero">
+<div>
+<div class="eyebrow">The world is yours to explore</div>
+<h1>Travel. Discover.<br>Belong.</h1>
+<p>A community for luxury travellers. Find inspiration, discover exceptional journeys and connect with like-minded people.</p>
+<button class="btn" onclick="showModal('Join')">CREATE FREE ACCOUNT</button>
+</div>
+</div>
+
+<section id="discover">
+<div class="eyebrow">A WORLD OF POSSIBILITIES</div>
+<h2>Experience a World Beyond Ordinary</h2>
+<p class="desc">Explore extraordinary destinations, exclusive experiences and a global community united by a passion for luxury travel.</p>
+<div class="grid">
+<article class="card">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900" alt="Luxury resort">
+<div class="card-body"><h3>Travel in Style</h3><p>Discover exceptional hotels and carefully curated luxury experiences.</p><a href="#benefits">Explore benefits →</a></div>
+</article>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900" alt="Beautiful destination">
+<div class="card-body"><h3>Find Inspiration</h3><p>Explore breathtaking destinations and discover your next unforgettable journey.</p><a href="#inspiration">Get inspired →</a></div>
+</article>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900" alt="Elegant event">
+<div class="card-body"><h3>Belong to a Community</h3><p>Meet like-minded travellers and build meaningful connections around the world.</p><a href="#community">Discover more →</a></div>
+</article>
+</div>
+</section>
+
+<section class="beige" id="benefits">
+<div class="eyebrow">EXCLUSIVE PRIVILEGES</div>
+<h2>Member Benefits</h2>
+<p class="desc">Unlock a collection of experiences and privileges designed for discerning travellers.</p>
+<div class="benefits">
+<div class="benefit"><div class="icon">✧</div><h3>VIP Hotel Benefits</h3><p>Discover premium stays, upgrades and exclusive hospitality privileges.</p></div>
+<div class="benefit"><div class="icon">◎</div><h3>Global Community</h3><p>Connect with travellers from across the globe.</p></div>
+<div class="benefit"><div class="icon">♧</div><h3>Exclusive Events</h3><p>Enjoy special gatherings and meaningful social experiences.</p></div>
+<div class="benefit"><div class="icon">✦</div><h3>Travel Inspiration</h3><p>Find ideas and inspiration for extraordinary adventures.</p></div>
+<div class="benefit"><div class="icon">◇</div><h3>Travel Privileges</h3><p>Access carefully selected offers and member opportunities.</p></div>
+<div class="benefit"><div class="icon">⌂</div><h3>Hotel Deals</h3><p>Explore luxury accommodation and memorable escapes.</p></div>
+</div>
+</section>
+
+<div class="banner" id="community">
+<div style="text-align:center;padding:35px">
+<div class="eyebrow">DISCOVER YOUR WORLD</div>
+<h2>Extraordinary Experiences.<br>Meaningful Connections.</h2>
+<button class="btn outline" onclick="showModal('Join')">BECOME A MEMBER</button>
+</div>
+</div>
+
+<section id="inspiration">
+<div class="eyebrow">THE JOURNAL</div>
+<h2>Daily Travel Inspiration</h2>
+<p class="desc">Stories, destinations and experiences to inspire your next adventure.</p>
+<div class="grid">
+<article class="card"><img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=900" alt="Northern lights"><div class="card-body"><h3>Unforgettable Escapes</h3><p>Explore some of the world's most remarkable destinations.</p><a href="https://www.asmallworld.com/editorials" target="_blank" rel="noopener">READ MORE →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=900" alt="Paris"><div class="card-body"><h3>Luxury City Breaks</h3><p>Discover culture, elegance and unforgettable city experiences.</p><a href="https://www.asmallworld.com/editorials" target="_blank" rel="noopener">READ MORE →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=900" alt="Luxury hotel"><div class="card-body"><h3>Exceptional Hotels</h3><p>Find beautiful places to stay on your next journey.</p><a href="https://www.asmallworld.com/editorials" target="_blank" rel="noopener">READ MORE →</a></div></article>
+</div>
+</section>
+
+<section class="beige">
+<div class="eyebrow">TRAVEL TOGETHER</div>
+<h2>Our Partners</h2>
+<p class="desc">An exclusive world of luxury hospitality, travel and curated experiences.</p>
+<div style="display:flex;justify-content:center;gap:35px;flex-wrap:wrap;color:#96846b;font-family:Georgia,serif;font-size:22px">
+<span>Luxury Hotels</span><span>Travel Experiences</span><span>Premium Resorts</span><span>Private Journeys</span>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div><h3 class="logo">ASMALLWORLD</h3><p>A world of extraordinary travel experiences and meaningful connections.</p></div>
+<div><h3>Explore</h3><a href="#discover">Discover</a><a href="#benefits">Membership</a><a href="#inspiration">Travel Inspiration</a></div>
+<div><h3>Information</h3><a href="https://www.asmallworld.com/contact">Contact</a><a href="https://www.asmallworld.com/privacy-policy">Privacy Policy</a><a href="https://www.asmallworld.com/terms_of_service">Terms</a></div>
+<div><h3>Newsletter</h3><p>Subscribe for travel inspiration.</p><form class="newsletter" id="newsletter"><input type="email" placeholder="Your email address" required aria-label="Email address"><button type="submit">JOIN</button></form><p id="newsletterMessage" aria-live="polite"></p></div>
+</div>
+<div class="copyright">Luxury travel inspired website demo • Not affiliated with ASMALLWORLD</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-box">
+<button class="close" onclick="closeModal()" aria-label="Close">×</button>
+<div class="eyebrow">WELCOME TO THE WORLD</div>
+<h2 id="modalTitle">Join Our Community</h2>
+<form id="accountForm">
+<input type="text" placeholder="Full name" id="fullName" autocomplete="name">
+<input type="email" placeholder="Email address" required autocomplete="email">
+<input type="password" placeholder="Password" required minlength="6" autocomplete="current-password">
+<button class="btn" type="submit" id="submitBtn">CONTINUE</button>
+</form>
+<p id="message" aria-live="polite"></p>
+</div>
+</div>
+
+<script>
+const modal=document.getElementById('modal');
+function showModal(type){
+document.getElementById('modalTitle').textContent=type==='Login'?'Welcome Back':'Join Our Community';
+document.getElementById('fullName').style.display=type==='Login'?'none':'block';
+document.getElementById('submitBtn').textContent=type==='Login'?'LOGIN':'CREATE ACCOUNT';
+document.getElementById('message').textContent='';
+modal.classList.add('open');
+}
+function closeModal(){modal.classList.remove('open')}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('accountForm').addEventListener('submit',e=>{
+e.preventDefault();
+document.getElementById('message').textContent='Demo only: connect a secure backend to enable accounts.';
+});
+document.getElementById('newsletter').addEventListener('submit',e=>{
+e.preventDefault();
+document.getElementById('newsletterMessage').textContent='Demo only: newsletter service is not connected.';
+e.target.reset();
+});
+</script>
+</body>
+</html>
